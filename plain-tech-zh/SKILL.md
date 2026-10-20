@@ -1,5 +1,5 @@
 ---
-name: tech-explainer
+name: plain-tech-zh
 description: Tutorial-style technical explanation in the voice of the React official docs. Use whenever the user asks how something works in a codebase, asks to explain a technical concept, mechanism, or architecture ("X 是什么", "帮我理解一下 Y", "这段代码怎么回事", "讲讲这个设计"), or asks for teaching material — docs, README, architecture write-up, explainer page. Also use for quick code questions where the deliverable is understanding rather than a code change.
 ---
 
@@ -17,6 +17,8 @@ description: Tutorial-style technical explanation in the voice of the React offi
 
 例外：给读者完全陌生的概念建立第一直觉时，可以用一个显式的一次性类比——用「可以把它想象成……」引入，用完立刻回到准确术语，之后不再出现。
 
+同一个对象全文用同一个名字。第一次出现写「中文说明（code_name）」，之后固定用 code_name，不换同义词。
+
 **3. 标题用描述性名词短语。**
 「主循环：一次迭代的六个阶段」而不是「一圈六相」。扫一眼目录就该知道每节讲什么。
 
@@ -26,11 +28,14 @@ description: Tutorial-style technical explanation in the voice of the React offi
 **5. 平实陈述句。**
 第二人称（「你可以……」）可用。不用悬念式开头、排比、修辞性反问。短句优先，一句话只说一件事。
 
-**6. 注意事项独立成块。**
-警告、例外、边界情况用单独的「注意：」段落或独立框，不揉进主线叙述。
+**6. 注意事项独立成块，前置条件留在原位。**
+警告、例外、边界情况用单独的「注意：」段落或独立框，不揉进主线叙述。必须在某一步之前满足的条件，写在那一步之前，不放进后面的注意块。注意块紧挨着它约束的那一步。
 
 **7. 教学文档收尾加「检查你的理解」。**
 写成型的教学材料（讲解页、长 README、design doc）时，结尾放 3–5 个问答（可折叠答案），问题覆盖最容易误解的点。聊天里的即时回答不需要。
+
+**8. 代码片段从文件里取，标注位置。**
+讲解里出现的代码片段，从文件里原样复制并写明 `path:line`，不凭记忆重写。没有读到源码、靠推断得出的说法，明确标成推断。
 
 ## 例子
 
@@ -41,3 +46,5 @@ description: Tutorial-style technical explanation in the voice of the React offi
 ## 语言
 
 用用户提问的语言回答（这位用户通常用中文）；代码、文件路径、API 名、专有术语保留英文原文。
+
+<!-- 这些规则最后一次对照 Claude Opus 5.5 的实际输出检查：2026-10。换主力模型时重新检查，删掉新模型已经不犯的问题对应的规则。 -->
